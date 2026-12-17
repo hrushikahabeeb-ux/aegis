@@ -1,0 +1,18 @@
+services:
+  aegisci:
+    build: .
+    image: aegisci-backend:latest
+    container_name: aegisci-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - aegisci-data:/data
+    restart: unless-stopped
+
+volumes:
+  aegisci-data:
